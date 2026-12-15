@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>資訊差活動單生成器</title>
+<style>
+body {
+  font-family: Arial, "Noto Sans TC", sans-serif;
+  background: #eef7ff;
+  color: #29445c;
+  padding: 30px;
+  margin: 0;
+}
+.container {
+  max-width: 780px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px #cbdfee;
+}
+h1 { color: #347eae; }
+label { display: block; margin-top: 18px; font-weight: bold; }
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border: 1px solid #b8d5e9;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+button {
+  margin-top: 20px;
+  padding: 12px 22px;
+  background: #65afe3;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+button:hover { background: #398fc9; }
+#output {
+  white-space: pre-wrap;
+  background: #f2f9ff;
+  padding: 18px;
+  border-radius: 10px;
+  margin-top: 20px;
+  line-height: 1.8;
+}
+a { color: #347eae; }
+</style>
+</head>
+<body>
+<div class="container">
+<a href="../index.html">← 回到系統首頁</a>
+<h1>📝 資訊差活動單生成器</h1>
+<p>設計需要兩位學生互相詢問、交換資訊才能完成的華語口語活動。</p>
+
+<label>活動主題</label>
+<input id="topic" placeholder="例如：週末計畫、找餐廳、問路">
+
+<label>學生程度</label>
+<select id="level">
+<option>初級</option>
+<option>中級</option>
+<option>高級</option>
+</select>
+
+<label>練習語言功能</label>
+<input id="function" placeholder="例如：詢問時間、詢問地點、表達喜好">
+
+<label>活動時間</label>
+<select id="time">
+<option>10分鐘</option>
+<option>15分鐘</option>
+<option>20分鐘</option>
+<option>30分鐘</option>
+</select>
+
+<label>其他需求</label>
+<textarea id="extra" rows="3" placeholder="例如：兩人一組、需要角色卡、附參考答案"></textarea>
+
+<button onclick="generate()">產生活動單</button>
+<button onclick="copyText()">複製活動單</button>
+
+<div id="output">活動單會顯示在這裡。</div>
+</div>
+
+<script>
+function generate() {
+  const topic = document.getElementById("topic").value.trim();
+  const level = document.getElementById("level").value;
+  const func = document.getElementById("function").value.trim() || "詢問與回答";
+  const time = document.getElementById("time").value;
+  const extra = document.getElementById("extra").value.trim();
+
+  if (!topic) {
+    alert("請輸入活動主題！");
+    return;
+  }
+
+  document.getElementById("output").textContent =
+`【華語資訊差活動單】
+
+活動主題：${topic}
+學生程度：${level}
+練習語言功能：${func}
+活動時間：${time}
+
+一、活動目標
+學生能透過互相詢問與回答，取得自己原本不知道的資訊。
+
+二、活動準備
+教師將活動資料分成 A、B 兩份。
+A 學生與 B 學生各自持有不同資訊，不可以直接交換或觀看對方的資料。
+
+三、學生 A 任務
+1. 閱讀自己的資料。
+2. 找出自己缺少的資訊。
+3. 主動向學生 B 提問。
+4. 將得到的答案記錄下來。
+
+四、學生 B 任務
+1. 閱讀自己的資料。
+2. 根據學生 A 的問題回答。
+3. 主動詢問自己需要的資訊。
+4. 完成自己的紀錄表。
+
+五、建議對話句型
+請問……在哪裡？
+……是幾點？
+你覺得……怎麼樣？
+可以再說一次嗎？
+
+六、活動流程
+1. 教師說明規則。
+2. 學生兩人一組。
+3. 學生輪流詢問與回答。
+4. 共同完成資訊表。
+5. 教師檢查答案並給予回饋。
+
+七、學習檢核
+□ 能主動提出問題
+□ 能理解對方回答
+□ 能使用目標句型
+□ 能完成資訊表
+
+八、額外需求
+${extra || "請提供 A、B 兩份不同的角色卡、完整活動資料及教師參考答案。"}
+
+注意：A、B 兩份資料必須有資訊差，不能讓任一學生單獨完成全部答案。`;
+}
+
+function copyText() {
+  const text = document.getElementById("output").textContent;
+  navigator.clipboard.writeText(text)
+    .then(() => alert("已複製活動單！"))
+    .catch(() => alert("複製失敗，請手動選取文字複製。"));
+}
+</script>
+</body>
+</html>
