@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>華語 AI 智慧備課系統</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", Arial, sans-serif;
+      background: #eef7ff;
+      color: #29445c;
+    }
+
+    header {
+      background: linear-gradient(135deg, #8dc8f5, #c5e5ff);
+      text-align: center;
+      padding: 55px 20px;
+    }
+
+    header h1 {
+      color: #ffffff;
+      font-size: 34px;
+      margin: 0 0 12px;
+    }
+
+    header p {
+      color: #ffffff;
+      font-size: 17px;
+      margin: 0;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 35px auto;
+      padding: 0 20px;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .intro h2 {
+      color: #367eae;
+    }
+
+    .tools {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .tool-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: 0 4px 14px rgba(65, 125, 170, 0.10);
+      border: 1px solid #d8ecfb;
+    }
+
+    .tool-card h3 {
+      color: #347eae;
+      margin-top: 0;
+    }
+
+    .tool-card p {
+      line-height: 1.7;
+      min-height: 55px;
+    }
+
+    .tool-card a {
+      display: inline-block;
+      background: #65afe3;
+      color: white;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      margin-top: 8px;
+    }
+
+    .tool-card a:hover {
+      background: #398fc9;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #718da3;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>華語 AI 智慧備課系統</h1>
+    <p>結合人工智慧，打造更有效率的華語教學體驗</p>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h2>教學工具總覽</h2>
+      <p>提供教師備課、教材設計、語言練習與學習評量工具。</p>
+    </section>
+
+    <section class="tools">
+
+      <div class="tool-card">
+        <h3>📘 生詞簡報生成器</h3>
+        <p>輸入生詞，自動整理詞義、詞性及例句，產生簡報提示詞。</p>
+        <a href="html_tools/vocabulary.html">開始使用</a>
+      </div>
+
+      <div class="tool-card">
+        <h3>📗 語法簡報生成器</h3>
+        <p>整理語法說明、句型結構與例句，協助教師製作教學簡報。</p>
+        <a href="html_tools/grammar.html">開始使用</a>
+      </div>
+
+      <div class="tool-card">
+        <h3>🎨 生詞圖像與影片提示詞</h3>
+        <p>根據生詞設計圖像或影片生成提示詞，增加教材的視覺效果。</p>
+        <a href="html_tools/image_prompt.html">開始使用</a>
+      </div>
+
+      <div class="tool-card">
+        <h3>📚 華語教材程度比較</h3>
+        <p>整理不同華語教材的程度、特色與適用對象。</p>
+        <a href="html_tools/level_compare.html">開始使用</a>
+      </div>
+
+      <div class="tool-card">
+        <h3>📝 資訊差活動單生成器</h3>
+        <p>設計需要學生互相詢問、交換資訊才能完成的語言活動。</p>
+        <a href="html_tools/information_gap.html">開始使用</a>
+      </div>
+
+      <div class="tool-card">
+        <h3>📋 華語教案生成器</h3>
+        <p>依照教學主題、程度與課程時間，規劃教學流程。</p>
+        <a href="html_tools/lesson_plan.html">開始使用</a>
+      </div>
+
+      <div class="tool-card">
+        <h3>🗣️ 發音糾錯教練</h3>
+        <p>協助整理學習者的發音問題，提供練習方向與糾音活動。</p>
+        <a href="https://YOUR-PRONUNCIATION.streamlit.app" target="_blank">開始使用</a>
+      </div>
+
+      <div class="tool-card">
+        <h3>📖 閱讀理解教材生成器</h3>
+        <p>依照華語程度產生閱讀文章、理解題目及參考答案。</p>
+        <a href="https://YOUR-READING.streamlit.app" target="_blank">開始使用</a>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    華語 AI 智慧備課系統｜教學與科技的結合
+  </footer>
+</body>
+</html>
