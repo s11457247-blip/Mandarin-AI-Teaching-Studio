@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>華語教案生成器</title>
+<style>
+body {
+  font-family: Arial, "Noto Sans TC", sans-serif;
+  background: #eef7ff;
+  color: #29445c;
+  padding: 30px;
+  margin: 0;
+}
+.container {
+  max-width: 780px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px #cbdfee;
+}
+h1 { color: #347eae; }
+label { display: block; margin-top: 18px; font-weight: bold; }
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border: 1px solid #b8d5e9;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+button {
+  margin-top: 20px;
+  padding: 12px 22px;
+  background: #65afe3;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+button:hover { background: #398fc9; }
+#output {
+  white-space: pre-wrap;
+  background: #f2f9ff;
+  padding: 18px;
+  border-radius: 10px;
+  margin-top: 20px;
+  line-height: 1.8;
+}
+a { color: #347eae; }
+</style>
+</head>
+<body>
+<div class="container">
+<a href="../index.html">← 回到系統首頁</a>
+<h1>📋 華語教案生成器</h1>
+<p>依照教學需求，規劃華語課程內容與教學流程。</p>
+
+<label>教學主題</label>
+<input id="topic" placeholder="例如：在餐廳點餐、把字句、日常購物">
+
+<label>學生程度</label>
+<select id="level">
+<option>初級</option>
+<option>中級</option>
+<option>高級</option>
+</select>
+
+<label>教學對象</label>
+<input id="learner" placeholder="例如：越南籍華語學習者">
+
+<label>教學時間</label>
+<select id="time">
+<option>30分鐘</option>
+<option>45分鐘</option>
+<option>50分鐘</option>
+<option>60分鐘</option>
+<option>90分鐘</option>
+</select>
+
+<label>教學重點</label>
+<textarea id="focus" rows="3" placeholder="例如：生詞、語法、聽力、口語表達"></textarea>
+
+<label>其他需求</label>
+<textarea id="extra" rows="3" placeholder="例如：需要分組活動、學習單、課後作業"></textarea>
+
+<button onclick="generate()">產生教案</button>
+<button onclick="copyText()">複製教案</button>
+
+<div id="output">產生的教案會顯示在這裡。</div>
+</div>
+
+<script>
+function generate() {
+  const topic = document.getElementById("topic").value.trim();
+  const level = document.getElementById("level").value;
+  const learner = document.getElementById("learner").value.trim() || "華語學習者";
+  const time = document.getElementById("time").value;
+  const focus = document.getElementById("focus").value.trim() || "詞彙與口語表達";
+  const extra = document.getElementById("extra").value.trim();
+
+  if (!topic) {
+    alert("請輸入教學主題！");
+    return;
+  }
+
+  document.getElementById("output").textContent =
+`【華語教學教案】
+
+一、基本資料
+教學主題：${topic}
+學生程度：${level}
+教學對象：${learner}
+教學時間：${time}
+教學重點：${focus}
+
+二、教學目標
+1. 學生能理解本課核心詞彙與語言知識。
+2. 學生能在適當情境中使用目標語言。
+3. 學生能透過互動活動進行溝通。
+
+三、教學流程
+（一）暖身與引起動機
+教師利用圖片或生活情境引導學生思考本課主題。
+
+（二）內容講解
+介紹核心詞彙、句型或語法，並提供生活化例句。
+
+（三）引導練習
+教師帶領學生進行替換練習、問答練習及句子組合。
+
+（四）溝通活動
+學生兩人或小組合作，運用本課內容完成任務。
+
+（五）總結與評量
+教師檢查學生是否能理解並正確使用本課內容。
+
+四、教學評量
+1. 能否理解教學內容。
+2. 能否正確使用目標詞彙或句型。
+3. 能否完成課堂溝通任務。
+
+五、教材與教具
+課本、圖片、投影片、學習單及情境卡。
+
+六、其他需求
+${extra || "請依學生程度調整活動難度，並提供具體的教師引導語。"}
+
+請依照${time}的課程時間，進一步安排各階段分鐘數，確保總時間不超過課程時間。`;
+}
+
+function copyText() {
+  const text = document.getElementById("output").textContent;
+  navigator.clipboard.writeText(text)
+    .then(() => alert("已複製教案！"))
+    .catch(() => alert("複製失敗，請手動選取文字複製。"));
+}
+</script>
+</body>
+</html>
