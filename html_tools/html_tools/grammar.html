@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>語法簡報生成器</title>
+<style>
+body {
+  font-family: Arial, "Noto Sans TC", sans-serif;
+  background: #eef7ff;
+  color: #29445c;
+  padding: 30px;
+  margin: 0;
+}
+.container {
+  max-width: 750px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px #cbdfee;
+}
+h1 { color: #347eae; }
+label { display: block; margin-top: 18px; font-weight: bold; }
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border: 1px solid #b8d5e9;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+button {
+  margin-top: 20px;
+  padding: 12px 22px;
+  background: #65afe3;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+button:hover { background: #398fc9; }
+#output {
+  white-space: pre-wrap;
+  background: #f2f9ff;
+  padding: 18px;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+a { color: #347eae; }
+</style>
+</head>
+<body>
+<div class="container">
+<a href="../index.html">← 回到系統首頁</a>
+<h1>📗 語法簡報生成器</h1>
+<p>輸入華語語法主題，產生教學簡報提示詞。</p>
+
+<label>語法主題</label>
+<input id="grammar" placeholder="例如：把字句、被字句、了的用法">
+
+<label>學生程度</label>
+<select id="level">
+<option>初級</option>
+<option>中級</option>
+<option>高級</option>
+</select>
+
+<label>教學對象</label>
+<input id="learner" placeholder="例如：越南籍華語學習者">
+
+<label>教學時間</label>
+<select id="time">
+<option>15分鐘</option>
+<option>30分鐘</option>
+<option>45分鐘</option>
+<option>60分鐘</option>
+</select>
+
+<label>其他教學需求</label>
+<textarea id="extra" rows="3" placeholder="例如：需要比較句型、常見錯誤及課堂活動"></textarea>
+
+<button onclick="generate()">產生簡報提示詞</button>
+<button onclick="copyText()">複製內容</button>
+
+<div id="output">產生的提示詞會顯示在這裡。</div>
+</div>
+
+<script>
+function generate() {
+  const grammar = document.getElementById("grammar").value.trim();
+  const level = document.getElementById("level").value;
+  const learner = document.getElementById("learner").value.trim() || "華語學習者";
+  const time = document.getElementById("time").value;
+  const extra = document.getElementById("extra").value.trim();
+
+  if (!grammar) {
+    alert("請輸入語法主題！");
+    return;
+  }
+
+  document.getElementById("output").textContent =
+`請設計一份華語語法教學簡報。
+
+語法主題：${grammar}
+學生程度：${level}
+教學對象：${learner}
+教學時間：${time}
+
+簡報內容請包含：
+1. 語法功能與使用情境
+2. 句型結構與說明
+3. 正確例句與錯誤例句
+4. 相似語法的比較
+5. 學習者常見偏誤與原因
+6. 由簡單到複雜的練習題
+7. 生活化口語互動活動
+8. 課堂總結與學習檢核
+
+其他需求：${extra || "使用繁體中文，說明清楚，符合學生程度。"}
+
+請依照教學時間安排簡報頁數，避免使用過於艱深的術語。`;
+}
+
+function copyText() {
+  const text = document.getElementById("output").textContent;
+  navigator.clipboard.writeText(text)
+    .then(() => alert("已複製提示詞！"))
+    .catch(() => alert("複製失敗，請手動選取文字複製。"));
+}
+</script>
+</body>
+</html>
