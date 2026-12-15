@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>華語教材程度比較</title>
+<style>
+body {
+  font-family: Arial, "Noto Sans TC", sans-serif;
+  background: #eef7ff;
+  color: #29445c;
+  padding: 30px;
+  margin: 0;
+}
+.container {
+  max-width: 850px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px #cbdfee;
+}
+h1, h2 { color: #347eae; }
+label { display: block; margin-top: 18px; font-weight: bold; }
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border: 1px solid #b8d5e9;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+button {
+  margin-top: 18px;
+  padding: 12px 22px;
+  background: #65afe3;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+th, td {
+  border: 1px solid #d4e6f3;
+  padding: 12px;
+  text-align: left;
+}
+th { background: #e3f3ff; }
+a { color: #347eae; }
+.note {
+  background: #f2f9ff;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<a href="../index.html">← 回到系統首頁</a>
+<h1>📚 華語教材程度比較資料庫</h1>
+<p>依照學習程度與教學需求，整理教材比較資訊。</p>
+
+<label>選擇學習程度</label>
+<select id="level">
+<option value="全部">全部程度</option>
+<option value="初級">初級</option>
+<option value="中級">中級</option>
+<option value="高級">高級</option>
+</select>
+
+<label>搜尋教材名稱或關鍵字</label>
+<input id="keyword" placeholder="例如：當代中文課程、生活華語">
+
+<button onclick="searchBooks()">搜尋教材</button>
+
+<table>
+<thead>
+<tr>
+<th>教材名稱</th>
+<th>程度</th>
+<th>教材特色</th>
+</tr>
+</thead>
+<tbody id="results">
+<tr><td>當代中文課程</td><td>初級至高級</td><td>生活溝通、情境教學</td></tr>
+<tr><td>實用視聽華語</td><td>初級至高級</td><td>聽說讀寫綜合訓練</td></tr>
+<tr><td>時代華語</td><td>初級至高級</td><td>溝通應用與文化內容</td></tr>
+</tbody>
+</table>
+
+<div class="note">
+<strong>教材選用提醒：</strong>
+<p>教師應依照學生的華語程度、學習目標、母語背景及課程需求選擇教材。表格為初步整理，實際適用程度請再核對各教材官方資料。</p>
+</div>
+
+<h2>官方教材與程度參考</h2>
+<ul>
+<li><a href="https://www.naer.edu.tw/" target="_blank">國家教育研究院</a></li>
+<li><a href="https://tocfl.edu.tw/" target="_blank">華語文能力測驗 TOCFL</a></li>
+<li><a href="https://coct.naer.edu.tw/" target="_blank">臺灣華語文能力基準 TBCL</a></li>
+</ul>
+</div>
+
+<script>
+const books = [
+  {name:"當代中文課程", level:"初級", feature:"生活溝通、情境教學"},
+  {name:"當代中文課程", level:"中級", feature:"閱讀、表達與語法應用"},
+  {name:"當代中文課程", level:"高級", feature:"進階閱讀與議題討論"},
+  {name:"實用視聽華語", level:"初級", feature:"聽說讀寫綜合訓練"},
+  {name:"實用視聽華語", level:"中級", feature:"語言表達與情境練習"},
+  {name:"實用視聽華語", level:"高級", feature:"進階語言與文化內容"},
+  {name:"時代華語", level:"初級", feature:"基礎溝通與生活應用"},
+  {name:"時代華語", level:"中級", feature:"溝通應用與文化內容"},
+  {name:"時代華語", level:"高級", feature:"進階表達與閱讀"}
+];
+
+function searchBooks() {
+  const level = document.getElementById("level").value;
+  const keyword = document.getElementById("keyword").value.trim().toLowerCase();
+
+  const filtered = books.filter(book => {
+    const matchLevel = level === "全部" || book.level === level;
+    const matchKeyword = book.name.toLowerCase().includes(keyword) ||
+                         book.feature.toLowerCase().includes(keyword);
+    return matchLevel && matchKeyword;
+  });
+
+  const results = document.getElementById("results");
+
+  if (filtered.length === 0) {
+    results.innerHTML = "<tr><td colspan='3'>找不到符合條件的教材</td></tr>";
+    return;
+  }
+
+  results.innerHTML = filtered.map(book =>
+    `<tr><td>${book.name}</td><td>${book.level}</td><td>${book.feature}</td></tr>`
+  ).join("");
+}
+</script>
+</body>
+</html>
