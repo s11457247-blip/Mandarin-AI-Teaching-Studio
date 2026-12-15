@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生詞圖像與影片提示詞生成器</title>
+<style>
+body {
+  font-family: Arial, "Noto Sans TC", sans-serif;
+  background: #eef7ff;
+  color: #29445c;
+  padding: 30px;
+  margin: 0;
+}
+.container {
+  max-width: 750px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px #cbdfee;
+}
+h1 { color: #347eae; }
+label { display: block; margin-top: 18px; font-weight: bold; }
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border: 1px solid #b8d5e9;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+button {
+  margin-top: 20px;
+  padding: 12px 22px;
+  background: #65afe3;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+button:hover { background: #398fc9; }
+#output {
+  white-space: pre-wrap;
+  background: #f2f9ff;
+  padding: 18px;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+a { color: #347eae; }
+</style>
+</head>
+<body>
+<div class="container">
+<a href="../index.html">← 回到系統首頁</a>
+<h1>🎨 生詞圖像與影片提示詞生成器</h1>
+<p>輸入華語生詞，設計適合教學使用的圖像或影片生成提示詞。</p>
+
+<label>教學生詞</label>
+<input id="word" placeholder="例如：市場、旅行、開心">
+
+<label>素材類型</label>
+<select id="type">
+<option>教學圖片</option>
+<option>教學短影片</option>
+<option>圖片與影片</option>
+</select>
+
+<label>學生程度</label>
+<select id="level">
+<option>初級</option>
+<option>中級</option>
+<option>高級</option>
+</select>
+
+<label>情境設定</label>
+<input id="scene" placeholder="例如：台灣夜市、學校、餐廳">
+
+<label>其他需求</label>
+<textarea id="extra" rows="3" placeholder="例如：畫面明亮、人物表情清楚、適合初學者"></textarea>
+
+<button onclick="generate()">產生提示詞</button>
+<button onclick="copyText()">複製內容</button>
+
+<div id="output">產生的提示詞會顯示在這裡。</div>
+</div>
+
+<script>
+function generate() {
+  const word = document.getElementById("word").value.trim();
+  const type = document.getElementById("type").value;
+  const level = document.getElementById("level").value;
+  const scene = document.getElementById("scene").value.trim() || "日常生活";
+  const extra = document.getElementById("extra").value.trim();
+
+  if (!word) {
+    alert("請先輸入生詞！");
+    return;
+  }
+
+  document.getElementById("output").textContent =
+`請製作一份華語教學視覺素材。
+
+核心生詞：${word}
+素材類型：${type}
+學生程度：${level}
+情境：${scene}
+
+設計要求：
+1. 清楚呈現生詞所代表的意思。
+2. 使用符合台灣生活文化的情境。
+3. 畫面內容容易理解，避免抽象或模糊的表達。
+4. 若為影片，請安排簡單明確的動作與情節。
+5. 素材應適合華語課堂使用。
+6. 避免出現錯誤的中文字或不自然的人物動作。
+
+其他需求：${extra || "畫面明亮、清楚，適合語言初學者理解。"}
+
+請以繁體中文說明設計概念，並提供可直接使用的圖像或影片生成提示詞。`;
+}
+
+function copyText() {
+  const text = document.getElementById("output").textContent;
+  navigator.clipboard.writeText(text)
+    .then(() => alert("已複製提示詞！"))
+    .catch(() => alert("複製失敗，請手動選取文字複製。"));
+}
+</script>
+</body>
+</html>
